@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://tup1ncactvck"]
+
+[ext_resource type="Script" uid="uid://bk5r7aj548ome" path="res://duck.gd" id="1_r8k62"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_v1dtq"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_glgfw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_v1dtq")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ufewp"]
+radius = 0.69677734
+height = 1.3935547
+
+[node name="Duck" type="CharacterBody3D" unique_id=1138091309]
+script = ExtResource("1_r8k62")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1857267640]
+sprite_frames = SubResource("SpriteFrames_glgfw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=723092319]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18508911, 0)
+shape = SubResource("CapsuleShape3D_ufewp")
