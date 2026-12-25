@@ -9,7 +9,7 @@ height = 0.4
 radius = 0.03
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_n266t"]
-height = 0.4
+height = 0.371875
 radius = 0.03
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_7du2a"]
@@ -23,12 +23,12 @@ radius = 0.2
 script = ExtResource("1_w84e0")
 
 [node name="Pipe" parent="." unique_id=1220641464 instance=ExtResource("1_v3s1l")]
-transform = Transform3D(10, 0, 0, 0, -4.371139e-07, 10, 0, -10, -4.371139e-07, 0, 0.068356514, -0.7)
+transform = Transform3D(10, 0, 0, 0, -4.371139e-07, 10, 0, -10, -4.371139e-07, 0.0018863678, 0.06835675, -0.69042945)
 
 [node name="Area3D" type="Area3D" parent="Pipe" unique_id=29682518]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Pipe/Area3D" unique_id=474590947]
-transform = Transform3D(1, 0, 0, 0, -4.3711395e-08, 1, 0, -1, -4.3711395e-08, 0, -2.9802322e-08, 0.6359472)
+transform = Transform3D(1, 0, 0, 0, -4.3711395e-08, 1, 0, -1, -4.3711395e-08, 0, -2.9802322e-08, 0.66138)
 shape = SubResource("CylinderShape3D_glgfw")
 
 [node name="Pipe2" parent="." unique_id=883532636 instance=ExtResource("1_v3s1l")]
@@ -37,7 +37,7 @@ transform = Transform3D(10, 0, 0, 0, -4.371139e-07, -10, 0, 10, -4.371139e-07, 0
 [node name="Area3D" type="Area3D" parent="Pipe2" unique_id=145011749]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Pipe2/Area3D" unique_id=1826721950]
-transform = Transform3D(1, 0, 0, 0, -4.3711395e-08, -1, 0, 1, -4.3711395e-08, 0, 2.9802322e-08, 0.6349443)
+transform = Transform3D(1, 0, 0, 0, -4.3711395e-08, -1, 0, 1, -4.3711395e-08, 0, 2.9802322e-08, 0.64900684)
 shape = SubResource("CylinderShape3D_n266t")
 
 [node name="PipeStandin" parent="." unique_id=1394487898 instance=ExtResource("2_w84e0")]
