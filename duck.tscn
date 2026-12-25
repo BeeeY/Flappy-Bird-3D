@@ -1,29 +1,25 @@
 [gd_scene format=3 uid="uid://tup1ncactvck"]
 
 [ext_resource type="Script" uid="uid://bk5r7aj548ome" path="res://duck.gd" id="1_r8k62"]
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_v1dtq"]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_glgfw"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("2_v1dtq")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
+[ext_resource type="PackedScene" uid="uid://chqf4nnoeq845" path="res://assets/Duck.glb" id="2_v1dtq"]
+[ext_resource type="PackedScene" uid="uid://chok7y21p7sir" path="res://assets/ChristmasyDuck.glb" id="3_mbejg"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ufewp"]
-radius = 0.69677734
-height = 1.3935547
+radius = 0.12792969
+height = 0.40742493
 
 [node name="Duck" type="CharacterBody3D" unique_id=1138091309]
 script = ExtResource("1_r8k62")
 
-[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1857267640]
-sprite_frames = SubResource("SpriteFrames_glgfw")
-
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=723092319]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18508911, 0)
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.0062332153, 0.13795727, 0)
 shape = SubResource("CapsuleShape3D_ufewp")
+
+[node name="Duck" parent="." unique_id=122809935 instance=ExtResource("2_v1dtq")]
+transform = Transform3D(9, 0, 0, 0, -3.934025e-07, 9, 0, -9, -3.934025e-07, -0.2, 0, -0.14)
+
+[node name="ChristmasyDuck" parent="." unique_id=226896206 instance=ExtResource("3_mbejg")]
+transform = Transform3D(9, 0, 0, 0, -3.934025e-07, 9, 0, -9, -3.934025e-07, -0.2, 0, -0.14)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=681739660]
+transform = Transform3D(-4.2916547e-08, 0.24288547, -0.970055, -8.297905e-09, 0.970055, 0.24288547, 1, 1.847323e-08, -3.961597e-08, -0.8058543, 0.68480957, 0)

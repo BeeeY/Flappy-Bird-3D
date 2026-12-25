@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://cqow47bch5ocs"]
+
+[ext_resource type="Script" uid="uid://bempvqvskvxb7" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://tup1ncactvck" path="res://duck.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://dvewtmm6d837k" path="res://hud.tscn" id="3_h2yge"]
+
+[sub_resource type="Environment" id="Environment_glgfw"]
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 16.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1bvp3"]
+albedo_color = Color(0.5019608, 0.6666667, 0.39215687, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_glgfw"]
+size = Vector3(20, 0.1, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_glgfw"]
+size = Vector3(20, 0.1, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lquwl"]
+albedo_color = Color(0.5019608, 0.6666667, 0.39215687, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h2yge"]
+albedo_color = Color(0.6218508, 0.86651987, 0.76415163, 1)
+
+[node name="Main" type="Node3D" unique_id=1069297406]
+script = ExtResource("1_0xm2m")
+
+[node name="HUD" parent="." unique_id=992237213 instance=ExtResource("3_h2yge")]
+
+[node name="Duck" parent="." unique_id=1138091309 groups=["duck"] instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3.0429087, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1767243938]
+environment = SubResource("Environment_glgfw")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1961322996]
+transform = Transform3D(-1.6537516e-08, 0.925669, -0.37833425, 4.0462275e-08, 0.37833428, 0.92566895, 0.99999994, 0, -4.3711385e-08, 0, 3.1339722, 0)
+
+[node name="Bottom" type="Area3D" parent="." unique_id=1138274804]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bottom" unique_id=537031041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.012145996, 0)
+material_override = SubResource("StandardMaterial3D_1bvp3")
+mesh = SubResource("BoxMesh_glgfw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bottom" unique_id=2043054350]
+shape = SubResource("BoxShape3D_glgfw")
+
+[node name="Top" type="Area3D" parent="." unique_id=42902590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 5, 0)
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Top" unique_id=357400186]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.012145996, 0)
+material_override = SubResource("StandardMaterial3D_lquwl")
+mesh = SubResource("BoxMesh_glgfw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Top" unique_id=1492815870]
+shape = SubResource("BoxShape3D_glgfw")
+
+[node name="Side" type="StaticBody3D" parent="." unique_id=616207362]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 9.956896, 2.4212027, 1.3974466)
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Side" unique_id=1550653158]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.012145996, 0)
+material_override = SubResource("StandardMaterial3D_h2yge")
+mesh = SubResource("BoxMesh_glgfw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Side" unique_id=607848802]
+shape = SubResource("BoxShape3D_glgfw")
+
+[node name="Side2" type="StaticBody3D" parent="." unique_id=335536748]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 10.041351, 2.5295258, -1.0654347)
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Side2" unique_id=651156909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.012145996, 0)
+material_override = SubResource("StandardMaterial3D_h2yge")
+mesh = SubResource("BoxMesh_glgfw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Side2" unique_id=116518906]
+shape = SubResource("BoxShape3D_glgfw")
+
+[node name="PipeTimer" type="Timer" parent="." unique_id=541878538]
+wait_time = 2.0
+
+[node name="Spawn" type="Marker3D" parent="." unique_id=265670684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9797063, 3.1580126, 0)
+
+[connection signal="game_start" from="HUD" to="." method="_on_hud_game_start"]
+[connection signal="body_entered" from="Bottom" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_entered" from="Top" to="." method="_on_area_3d_body_entered"]
+[connection signal="timeout" from="PipeTimer" to="." method="_on_pipe_timer_timeout"]

@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://dvewtmm6d837k"]
+
+[ext_resource type="Script" uid="uid://cg8yakgevo7wv" path="res://hud.gd" id="1_37p78"]
+[ext_resource type="Theme" uid="uid://bb6c80rkqqkcx" path="res://new_theme.tres" id="2_64ctp"]
+
+[node name="HUD" type="CanvasLayer" unique_id=992237213]
+script = ExtResource("1_37p78")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=485777982]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.699116, 0.8916262, 0.74439466, 1)
+
+[node name="Title" type="Label" parent="." unique_id=1451040366]
+offset_left = 87.0
+offset_top = 204.0
+offset_right = 785.0
+offset_bottom = 341.0
+theme = ExtResource("2_64ctp")
+theme_override_font_sizes/font_size = 100
+text = "Flappy Bird 3D"
+horizontal_alignment = 1
+
+[node name="Score" type="Label" parent="." unique_id=784405322]
+visible = false
+offset_left = 551.0
+offset_top = 32.0
+offset_right = 591.0
+offset_bottom = 101.0
+theme = ExtResource("2_64ctp")
+text = "0"
+horizontal_alignment = 1
+
+[node name="FinalScore" type="Label" parent="." unique_id=1407494673]
+visible = false
+offset_left = 96.0
+offset_top = 276.0
+offset_right = 561.0
+offset_bottom = 379.0
+theme = ExtResource("2_64ctp")
+text = "Score: 0"
+
+[node name="Start" type="Button" parent="." unique_id=1821228955]
+offset_left = 104.0
+offset_top = 434.0
+offset_right = 284.0
+offset_bottom = 511.0
+theme = ExtResource("2_64ctp")
+text = "Start"
+
+[connection signal="pressed" from="Start" to="." method="_on_start_pressed"]

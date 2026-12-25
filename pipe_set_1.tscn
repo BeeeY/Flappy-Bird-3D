@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://ykpue2bu5s3e"]
+
+[ext_resource type="PackedScene" uid="uid://dviq8jjap4j87" path="res://assets/Pipe.glb" id="1_4m5q7"]
+[ext_resource type="Script" uid="uid://pmxjx8titbvu" path="res://pipe_set_code.gd" id="1_h5hyp"]
+[ext_resource type="PackedScene" uid="uid://c5j2ubk4esqda" path="res://assets/PipeStandin.glb" id="2_h5hyp"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_glgfw"]
+height = 0.4
+radius = 0.03
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_n266t"]
+height = 0.4
+radius = 0.03
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_7du2a"]
+height = 0.75
+radius = 0.025
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_glgfw"]
+radius = 0.2
+
+[node name="PipeSet1" type="Node3D" unique_id=1591084689]
+script = ExtResource("1_h5hyp")
+
+[node name="Pipe" parent="." unique_id=1220641464 instance=ExtResource("1_4m5q7")]
+transform = Transform3D(10, 0, 0, 0, -4.371139e-07, 10, 0, -10, -4.371139e-07, 0, 0.068356514, 0)
+
+[node name="Area3D" type="Area3D" parent="Pipe" unique_id=1199012588]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pipe/Area3D" unique_id=474590947]
+transform = Transform3D(1, 0, 0, 0, -4.3711395e-08, 1, 0, -1, -4.3711395e-08, 0, -2.7798132e-08, 0.6359472)
+shape = SubResource("CylinderShape3D_glgfw")
+
+[node name="Pipe2" parent="." unique_id=883532636 instance=ExtResource("1_4m5q7")]
+transform = Transform3D(10, 0, 0, 0, -4.371139e-07, -10, 0, 10, -4.371139e-07, 0, 8, 0)
+
+[node name="Area3D" type="Area3D" parent="Pipe2" unique_id=2098312411]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pipe2/Area3D" unique_id=1826721950]
+transform = Transform3D(1, 0, 0, 0, -4.3711395e-08, -1, 0, 1, -4.3711395e-08, 0, 2.7754298e-08, 0.6349443)
+shape = SubResource("CylinderShape3D_n266t")
+
+[node name="PipeStandin" parent="." unique_id=1394487898 instance=ExtResource("2_h5hyp")]
+transform = Transform3D(10, 0, 0, 0, -4.371139e-07, 10, 0, -10, -4.371139e-07, 0, 0.75, -0.7)
+
+[node name="Area3D" type="Area3D" parent="PipeStandin" unique_id=1444303233]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PipeStandin/Area3D" unique_id=833141641]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -2.9802322e-08, 0.27689183)
+shape = SubResource("CylinderShape3D_7du2a")
+
+[node name="PipeStandin2" parent="." unique_id=1722156134 instance=ExtResource("2_h5hyp")]
+transform = Transform3D(10, 0, 0, 0, -4.371139e-07, 10, 0, -10, -4.371139e-07, 0, 0.75, 0.7)
+
+[node name="Area3D" type="Area3D" parent="PipeStandin2" unique_id=1153708637]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PipeStandin2/Area3D" unique_id=431786485]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -2.9802322e-08, 0.28423315)
+shape = SubResource("CylinderShape3D_7du2a")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=2039287636]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1028188829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6368651, 0)
+shape = SubResource("CapsuleShape3D_glgfw")
+
+[connection signal="body_entered" from="Pipe/Area3D" to="." method="pipe_collision"]
+[connection signal="body_entered" from="Pipe2/Area3D" to="." method="pipe_collision"]
+[connection signal="body_entered" from="PipeStandin/Area3D" to="." method="pipe_collision"]
+[connection signal="body_entered" from="PipeStandin2/Area3D" to="." method="pipe_collision"]
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
