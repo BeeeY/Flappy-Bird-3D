@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://tup1ncactvck" path="res://duck.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://dvewtmm6d837k" path="res://hud.tscn" id="3_h2yge"]
 [ext_resource type="AudioStream" uid="uid://duckn1oj50y65" path="res://assets/418509__mikes-multimedia__single-quack-from-a-duck.wav" id="4_1bvp3"]
+[ext_resource type="AudioStream" uid="uid://c0srcbgrkkf2n" path="res://assets/tatamusic-jingle-bells-jingle-bells-music-623256.mp3" id="5_lquwl"]
 
 [sub_resource type="Environment" id="Environment_glgfw"]
 ambient_light_color = Color(1, 1, 1, 1)
@@ -103,6 +104,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9797063, 3.1580126, 0)
 
 [node name="Quack" type="AudioStreamPlayer" parent="." unique_id=1324720947]
 stream = ExtResource("4_1bvp3")
+
+[node name="JingleBells" type="AudioStreamPlayer" parent="." unique_id=602277595]
+stream = ExtResource("5_lquwl")
 
 [connection signal="game_start" from="HUD" to="." method="_on_hud_game_start"]
 [connection signal="hat" from="HUD" to="." method="_on_hud_hat"]

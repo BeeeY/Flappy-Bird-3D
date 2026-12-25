@@ -56,6 +56,7 @@ func _on_game_over():
 		get_tree().call_group("pipes", "queue_free")
 		$PipeTimer.stop()
 		is_game_over = true
+		$JingleBells.stop()
 
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
@@ -65,6 +66,7 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 		get_tree().call_group("pipes", "queue_free")
 		$PipeTimer.stop()
 		is_game_over = true
+		$JingleBells.stop()
 
 
 func _on_hud_game_start() -> void:
@@ -73,6 +75,7 @@ func _on_hud_game_start() -> void:
 	$Duck.set_physics_process(true)
 	$Duck.velocity = Vector3.ZERO
 	is_game_over = false
+	$JingleBells.play()
 	
 	var pipe_set = pipe_set_1.instantiate()
 	pipe_set.add_to_group("pipes")
