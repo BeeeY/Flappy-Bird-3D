@@ -14,6 +14,7 @@ func _physics_process(delta: float) -> void:
 	# Handle jump.
 	if Input.is_action_just_pressed("jump"):
 		velocity.y = JUMP_VELOCITY
+		$CPUParticles3D.emitting = true
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
@@ -27,8 +28,8 @@ func _physics_process(delta: float) -> void:
 	
 	var turn = Input.get_axis("left", "right")
 	var target_yaw = -turn * deg_to_rad(70)
-	$Duck.rotation.y = lerp_angle($Duck.rotation.y, target_yaw, 5.0 * delta)
-	$ChristmasyDuck.rotation.y = lerp_angle($ChristmasyDuck.rotation.y, target_yaw, 5.0 * delta)
+	$DuckPivot.rotation.y = lerp_angle($DuckPivot.rotation.y, target_yaw, 8.0 * delta)
+	$CollisionShape3D.rotation.y = lerp_angle($CollisionShape3D.rotation.y, target_yaw, 8.0 * delta)
 
 	
 func spawn(pos):

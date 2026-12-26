@@ -28,21 +28,46 @@ func _on_pipe_timer_timeout() -> void:
 			pipe_set.add_to_group("pipes")
 			pipe_set.game_over.connect(_on_game_over)
 			pipe_set.point.connect(_on_point)
-			pipe_set.position = Vector3(8, randf_range(-2,0), 0)
+			pipe_set.position = Vector3(20, randf_range(-2,-0.1), 0)
 			add_child(pipe_set)
 		1:
 			var pipe_set = pipe_set_2.instantiate()
 			pipe_set.add_to_group("pipes")
 			pipe_set.game_over.connect(_on_game_over)
 			pipe_set.point.connect(_on_point)
-			pipe_set.position = Vector3(8, randf_range(-2,0), 0)
+			pipe_set.position = Vector3(20, randf_range(-2,-0.1), 0)
 			add_child(pipe_set)
 		2:
 			var pipe_set = pipe_set_3.instantiate()
 			pipe_set.add_to_group("pipes")
 			pipe_set.game_over.connect(_on_game_over)
 			pipe_set.point.connect(_on_point)
-			pipe_set.position = Vector3(8, randf_range(-2,0), 0)
+			pipe_set.position = Vector3(20, randf_range(-2,-0.1), 0)
+			add_child(pipe_set)
+
+func manual_pipe_spawn(x_position):
+	var pick_pipe_set = randi_range(0,2)
+	match pick_pipe_set:
+		0:
+			var pipe_set = pipe_set_1.instantiate()
+			pipe_set.add_to_group("pipes")
+			pipe_set.game_over.connect(_on_game_over)
+			pipe_set.point.connect(_on_point)
+			pipe_set.position = Vector3(x_position, randf_range(-2,-0.1), 0)
+			add_child(pipe_set)
+		1:
+			var pipe_set = pipe_set_2.instantiate()
+			pipe_set.add_to_group("pipes")
+			pipe_set.game_over.connect(_on_game_over)
+			pipe_set.point.connect(_on_point)
+			pipe_set.position = Vector3(x_position, randf_range(-2,-0.1), 0)
+			add_child(pipe_set)
+		2:
+			var pipe_set = pipe_set_3.instantiate()
+			pipe_set.add_to_group("pipes")
+			pipe_set.game_over.connect(_on_game_over)
+			pipe_set.point.connect(_on_point)
+			pipe_set.position = Vector3(x_position, randf_range(-2,-0.1), 0)
 			add_child(pipe_set)
 
 func _on_point():
@@ -77,30 +102,18 @@ func _on_hud_game_start() -> void:
 	is_game_over = false
 	$JingleBells.play()
 	
-	var pipe_set = pipe_set_1.instantiate()
-	pipe_set.add_to_group("pipes")
-	pipe_set.game_over.connect(_on_game_over)
-	pipe_set.point.connect(_on_point)
-	pipe_set.position = Vector3(4, randf_range(-2,0), 0)
-	add_child(pipe_set)
-
-	pipe_set = pipe_set_2.instantiate()
-	pipe_set.add_to_group("pipes")
-	pipe_set.game_over.connect(_on_game_over)
-	pipe_set.point.connect(_on_point)
-	pipe_set.position = Vector3(6, randf_range(-2,0), 0)
-	add_child(pipe_set)
-	
-	pipe_set = pipe_set_3.instantiate()
-	pipe_set.add_to_group("pipes")
-	pipe_set.game_over.connect(_on_game_over)
-	pipe_set.point.connect(_on_point)
-	pipe_set.position = Vector3(8, randf_range(-2,0), 0)
-	add_child(pipe_set)
-
+	manual_pipe_spawn(4)
+	manual_pipe_spawn(6)
+	manual_pipe_spawn(8)
+	manual_pipe_spawn(10)
+	manual_pipe_spawn(12)
+	manual_pipe_spawn(14)
+	manual_pipe_spawn(16)
+	manual_pipe_spawn(18)
+	manual_pipe_spawn(20)
 
 func _on_hud_hat() -> void:
-	$Duck/ChristmasyDuck.show()
+	$Duck/DuckPivot/ChristmasyDuck.show()
 
 func _on_hud_no_hat() -> void:
-	$Duck/ChristmasyDuck.hide()
+	$Duck/DuckPivot/ChristmasyDuck.hide()

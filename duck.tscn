@@ -8,6 +8,10 @@
 radius = 0.12792969
 height = 0.40742493
 
+[sub_resource type="SphereMesh" id="SphereMesh_7du2a"]
+radius = 0.03
+height = 0.05
+
 [node name="Duck" type="CharacterBody3D" unique_id=1138091309]
 script = ExtResource("1_r8k62")
 
@@ -15,12 +19,29 @@ script = ExtResource("1_r8k62")
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.0062332153, 0.13795727, 0)
 shape = SubResource("CapsuleShape3D_ufewp")
 
-[node name="Duck" parent="." unique_id=122809935 instance=ExtResource("2_v1dtq")]
+[node name="DuckPivot" type="Node3D" parent="." unique_id=437373002]
+
+[node name="Duck" parent="DuckPivot" unique_id=122809935 instance=ExtResource("2_v1dtq")]
 transform = Transform3D(9, 0, 0, 0, -3.934025e-07, 9, 0, -9, -3.934025e-07, -0.2, 0, -0.14)
 
-[node name="ChristmasyDuck" parent="." unique_id=226896206 instance=ExtResource("3_mbejg")]
+[node name="ChristmasyDuck" parent="DuckPivot" unique_id=226896206 instance=ExtResource("3_mbejg")]
 transform = Transform3D(9, 0, 0, 0, -3.934025e-07, 9, 0, -9, -3.934025e-07, -0.2, 0, -0.14)
 visible = false
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=681739660]
 transform = Transform3D(-4.2916547e-08, 0.24288547, -0.970055, -8.297905e-09, 0.970055, 0.24288547, 1, 1.847323e-08, -3.961597e-08, -0.8058543, 0.68480957, 0)
+visible = false
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="." unique_id=46228093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.013448417, 0)
+emitting = false
+amount = 25
+lifetime = 0.3
+one_shot = true
+explosiveness = 0.48
+randomness = 0.53
+lifetime_randomness = 1.0
+mesh = SubResource("SphereMesh_7du2a")
+emission_shape = 3
+emission_box_extents = Vector3(0.1, 0.1, 0.1)
+spread = 180.0

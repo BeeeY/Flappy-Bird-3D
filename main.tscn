@@ -9,9 +9,13 @@
 [sub_resource type="Environment" id="Environment_glgfw"]
 ambient_light_color = Color(1, 1, 1, 1)
 ambient_light_energy = 16.0
+glow_enabled = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1bvp3"]
-albedo_color = Color(0.5019608, 0.6666667, 0.39215687, 1)
+albedo_color = Color(0.49411765, 0.7647059, 0.42745098, 1)
+emission_enabled = true
+emission = Color(0.36477295, 0.58857256, 0.30931702, 1)
+emission_energy_multiplier = 0.5
 
 [sub_resource type="BoxMesh" id="BoxMesh_glgfw"]
 size = Vector3(20, 0.1, 5)
@@ -20,10 +24,18 @@ size = Vector3(20, 0.1, 5)
 size = Vector3(20, 0.1, 5)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lquwl"]
-albedo_color = Color(0.5019608, 0.6666667, 0.39215687, 1)
+emission_enabled = true
+emission = Color(0.6901961, 0.8980392, 0.88235295, 1)
+emission_energy_multiplier = 0.5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h2yge"]
-albedo_color = Color(0.8862745, 0.96862745, 0.92941177, 1)
+albedo_color = Color(0.6901961, 0.8980392, 0.88235295, 1)
+emission_enabled = true
+emission = Color(0.6909612, 0.89666903, 0.8834254, 1)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_lquwl"]
+size = Vector3(5, 0.1, 5)
 
 [node name="Main" type="Node3D" unique_id=1069297406]
 script = ExtResource("1_0xm2m")
@@ -37,16 +49,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3.0429087, 0)
 environment = SubResource("Environment_glgfw")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1961322996]
-transform = Transform3D(-2.6148617e-08, 0.8013389, -0.5982106, 3.5027632e-08, 0.5982106, 0.8013389, 1, 6.9103027e-15, -4.3711392e-08, 0, 3.1339722, 0)
-light_energy = 0.36
-
-[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1554356239]
-transform = Transform3D(0.25718096, 0, -0.96636325, 0, 1, 0, 0.96636325, 0, 0.25718096, 0, 3.1, 0)
-light_energy = 0.326
-
-[node name="DirectionalLight3D3" type="DirectionalLight3D" parent="." unique_id=885474343]
-transform = Transform3D(-0.26028755, 0, -0.9655312, 0, 1, 0, 0.9655312, 0, -0.26028755, 0, 3.1, 0)
-light_energy = 0.433
+transform = Transform3D(-3.9492306e-08, 0.42863297, -0.9034787, 1.8736142e-08, 0.9034787, 0.42863297, 1, 1.7763568e-15, -4.3711385e-08, -1.7929573, 4.1068926, 0)
 
 [node name="Bottom" type="Area3D" parent="." unique_id=1138274804]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.730978, 0)
@@ -94,6 +97,18 @@ material_override = SubResource("StandardMaterial3D_h2yge")
 mesh = SubResource("BoxMesh_glgfw")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Side2" unique_id=116518906]
+shape = SubResource("BoxShape3D_glgfw")
+
+[node name="Back" type="StaticBody3D" parent="." unique_id=468415301]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, 19.789312, 2.6636095, -1.1927955)
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Back" unique_id=1375715711]
+transform = Transform3D(1, 0, 0, 0, 1, -8.351872e-23, 0, -8.351872e-23, 1, -0.9747071, -0.03168297, 0)
+material_override = SubResource("StandardMaterial3D_h2yge")
+mesh = SubResource("BoxMesh_lquwl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Back" unique_id=1163339683]
 shape = SubResource("BoxShape3D_glgfw")
 
 [node name="PipeTimer" type="Timer" parent="." unique_id=541878538]
