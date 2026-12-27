@@ -7,7 +7,7 @@ const pipe_set_2 = preload("res://pipe_set_2.tscn")
 const pipe_set_3 = preload("res://pipe_set_3.tscn")
 
 var score = 0
-var is_game_over = false
+var is_game_over = true
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -16,7 +16,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("quack"):
+	if Input.is_action_just_pressed("quack") && is_game_over == false:
 		$Quack.play()
 
 
@@ -82,6 +82,7 @@ func _on_game_over():
 		$PipeTimer.stop()
 		is_game_over = true
 		$JingleBells.stop()
+		$Quack.play()
 
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
@@ -92,6 +93,7 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 		$PipeTimer.stop()
 		is_game_over = true
 		$JingleBells.stop()
+		$Quack.play()
 
 
 func _on_hud_game_start() -> void:
@@ -114,6 +116,8 @@ func _on_hud_game_start() -> void:
 
 func _on_hud_hat() -> void:
 	$Duck/DuckPivot/ChristmasyDuck.show()
+	$Quack.play()
 
 func _on_hud_no_hat() -> void:
 	$Duck/DuckPivot/ChristmasyDuck.hide()
+	$Quack.play()

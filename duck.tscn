@@ -8,7 +8,10 @@
 radius = 0.12792969
 height = 0.40742493
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nfs0l"]
+
 [sub_resource type="SphereMesh" id="SphereMesh_7du2a"]
+material = SubResource("StandardMaterial3D_nfs0l")
 radius = 0.03
 height = 0.05
 
@@ -30,7 +33,6 @@ visible = false
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=681739660]
 transform = Transform3D(-4.2916547e-08, 0.24288547, -0.970055, -8.297905e-09, 0.970055, 0.24288547, 1, 1.847323e-08, -3.961597e-08, -0.8058543, 0.68480957, 0)
-visible = false
 
 [node name="CPUParticles3D" type="CPUParticles3D" parent="." unique_id=46228093]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.013448417, 0)

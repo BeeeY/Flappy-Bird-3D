@@ -26,7 +26,7 @@ size = Vector3(20, 0.1, 5)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lquwl"]
 emission_enabled = true
 emission = Color(0.6901961, 0.8980392, 0.88235295, 1)
-emission_energy_multiplier = 0.5
+emission_energy_multiplier = 0.25
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h2yge"]
 albedo_color = Color(0.6901961, 0.8980392, 0.88235295, 1)
@@ -36,6 +36,12 @@ emission_energy_multiplier = 0.5
 
 [sub_resource type="BoxMesh" id="BoxMesh_lquwl"]
 size = Vector3(5, 0.1, 5)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_lquwl"]
+random_pitch = 1.0905077
+random_volume_offset_db = 1.0
+streams_count = 1
+stream_0/stream = ExtResource("4_1bvp3")
 
 [node name="Main" type="Node3D" unique_id=1069297406]
 script = ExtResource("1_0xm2m")
@@ -88,7 +94,7 @@ mesh = SubResource("BoxMesh_glgfw")
 shape = SubResource("BoxShape3D_glgfw")
 
 [node name="Side2" type="StaticBody3D" parent="." unique_id=335536748]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 10.041351, 2.5295258, -1.1927955)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 10.041, 2.53, -1.149)
 metadata/_edit_group_ = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Side2" unique_id=651156909]
@@ -118,10 +124,11 @@ wait_time = 2.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9797063, 3.1580126, 0)
 
 [node name="Quack" type="AudioStreamPlayer" parent="." unique_id=1324720947]
-stream = ExtResource("4_1bvp3")
+stream = SubResource("AudioStreamRandomizer_lquwl")
 
 [node name="JingleBells" type="AudioStreamPlayer" parent="." unique_id=602277595]
 stream = ExtResource("5_lquwl")
+volume_db = -16.0
 
 [connection signal="game_start" from="HUD" to="." method="_on_hud_game_start"]
 [connection signal="hat" from="HUD" to="." method="_on_hud_hat"]
